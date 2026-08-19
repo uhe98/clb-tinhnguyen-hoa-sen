@@ -2,24 +2,37 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CLB TÌNH NGUYỆN HOA SEN - TDU</title>
     <meta name="description" content="Trang web chính thức của CLB TÌNH NGUYỆN HOA SEN - TDU tại TP. Hải Phòng. Đội ngũ 50+ tình nguyện viên, 20+ chiến dịch hoàn thành, 100+ suất quà trao tặng.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <!-- ====================================================================
-         HEADER (THANH MENU NGANG 100% MÀU TRẮNG TINH KHIẾT)
+         HEADER (THANH MENU NGANG & NAV MOBILE RESPONSIVE TỐI ƯU 100%)
          ==================================================================== -->
     <header class="header" id="header">
         <div class="container header-container">
             <a href="#hero" class="logo">
-                <img src="images/logo.png" alt="Logo CLB Tình Nguyện Hoa Sen" class="logo-img">
-                <span class="js-clb-name">CLB TÌNH NGUYỆN HOA SEN - TDU</span>
+                <div class="logo-wrapper">
+                    <img src="images/logo.png" alt="Logo CLB Tình Nguyện Hoa Sen" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                    <span class="logo-fallback-svg" style="display: none;">
+                        <svg viewBox="0 0 100 100" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="48" fill="#075936" stroke="#f59e0b" stroke-width="3"/>
+                            <path d="M50 20 C60 38, 75 45, 80 60 C75 75, 60 80, 50 82 C40 80, 25 75, 20 60 C25 45, 40 38, 50 20 Z" fill="#e05297"/>
+                            <path d="M50 28 C57 42, 68 48, 72 60 C68 70, 57 74, 50 76 C43 74, 32 70, 28 60 C32 48, 43 42, 50 28 Z" fill="#ffffff"/>
+                            <circle cx="50" cy="62" r="6" fill="#f59e0b"/>
+                        </svg>
+                    </span>
+                </div>
+                <span class="js-clb-name logo-text">CLB TÌNH NGUYỆN HOA SEN - TDU</span>
             </a>
 
-            <!-- Thanh Menu Ngang Màu Trắng Tinh Tế -->
+            <!-- Thanh Menu Ngang & Drawer Mobile Smooth -->
             <nav>
                 <ul class="nav-menu">
                     <li><a href="#hero" class="nav-link active">Trang chủ</a></li>
@@ -28,20 +41,19 @@
                     <li><a href="#members" class="nav-link">Thành viên</a></li>
                     <li><a href="#news" class="nav-link">Tin tức</a></li>
                     <li><a href="#contact" class="nav-link">Liên hệ</a></li>
-                    <li class="mobile-login-item" style="display: none;"><a href="javascript:void(0)" class="nav-link js-open-login-modal" style="color: var(--accent-pink);">🔑 Đăng nhập / Đăng ký</a></li>
                 </ul>
             </nav>
 
             <!-- Gộp Nút Đăng nhập góc phải Header -->
             <div class="header-actions">
                 <button class="btn btn-secondary" id="openUnifiedLoginBtn">🔑 Đăng nhập / Đăng ký</button>
-                <div class="mobile-toggle">☰</div>
+                <div class="mobile-toggle" aria-label="Mở menu di động">☰</div>
             </div>
         </div>
     </header>
 
     <!-- ====================================================================
-         BANNER CHÍNH (HERO CAROUSEL TRƯỢT SANG PHẢI VỚI BỘ 9 ẢNH THỰC TẾ ĐẦY ĐỦ)
+         BANNER CHÍNH (HERO CAROUSEL TRƯỢT PHẢI - MOBILE OPTIMIZED)
          ==================================================================== -->
     <section class="hero" id="hero">
         <div class="banner-carousel">
@@ -58,7 +70,7 @@
 
         <div class="container hero-content">
             <h1 class="hero-title" id="heroTitleDisplay">
-                CLB TÌNH NGUYỆN HOA SEN – <span>Lan tỏa yêu thương chung tay vì cộng đồng</span>
+                CLB TÌNH NGUYỆN HOA SEN – <span>Mọi thứ sẽ qua đi, chỉ còn tình người ở lại</span>
             </h1>
             
             <p class="hero-desc" id="heroSubtitleDisplay">
@@ -67,14 +79,14 @@
 
             <div class="hero-actions">
                 <button class="btn btn-primary js-open-register">
-                    <span>🌸</span> Đăng ký thành viên
+                    <span>🌸</span> Tham Gia Ngay
                 </button>
                 <a href="#activities" class="btn btn-secondary">
                     <span>🌱</span> Khám phá hoạt động
                 </a>
             </div>
 
-            <!-- Thống kê chính xác -->
+            <!-- Thống kê chính xác - Fits nicely on Mobile & Desktop -->
             <div class="hero-stats">
                 <div class="stat-item">
                     <div class="stat-number" id="statMembersDisplay">50+</div>
@@ -93,7 +105,7 @@
     </section>
 
     <!-- ====================================================================
-         GIỚI THIỆU CLB (BỘ ẢNH TRƯỢT SANG PHẢI NHƯ BANNER - ĐÃ BỎ LOGO YOUTUBE)
+         GIỚI THIỆU CLB
          ==================================================================== -->
     <section class="about" id="about">
         <div class="container">
@@ -153,7 +165,7 @@
     </section>
 
     <!-- ====================================================================
-         HOẠT ĐỘNG NỔI BẬT (TRƯỢT BỎ MŨI TÊN)
+         HOẠT ĐỘNG NỔI BẬT (TOUCH SWIPE MOBILE OPTIMIZED)
          ==================================================================== -->
     <section class="activities" id="activities">
         <div class="container">
@@ -167,10 +179,21 @@
                 <div class="activities-grid-slider" id="activitiesGrid">
                     <div class="activity-card">
                         <div class="card-img-holder">
-                            <img src="images/banner1.jpg" alt="Phát cháo từ thiện">
+                            <img src="images/carrots_support.jpg" alt="Chung tay hỗ trợ tiêu thụ cà rốt Hải Phòng">
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">Phát cháo từ thiện</h3>
+                            <h3 class="card-title">🥕 Hỗ trợ tiêu thụ cà rốt Hải Phòng</h3>
+                            <p class="card-text">"Chung tay cùng bà con nông dân". CLB Tình Nguyện Hoa Sen chung tay kết nối, thu mua và hỗ trợ tiêu thụ nông sản cà rốt tại TP. Hải Phòng.</p>
+                            <a href="javascript:void(0)" class="card-link js-open-register">Đồng hành ngay ➔</a>
+                        </div>
+                    </div>
+
+                    <div class="activity-card">
+                        <div class="card-img-holder">
+                            <img src="images/banner1.jpg" alt="Dòng chảy bếp hồng">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Dòng chảy bếp hồng</h3>
                             <p class="card-text">"Nồi cháo tình thương - Ấm áp lòng người". Nấu và phân phát hàng trăm suất cháo dinh dưỡng nóng hổi.</p>
                             <a href="javascript:void(0)" class="card-link js-open-register">Đồng hành ngay ➔</a>
                         </div>
@@ -211,12 +234,12 @@
 
                     <div class="activity-card">
                         <div class="card-img-holder">
-                            <img src="images/banner5.jpg" alt="Hội thảo khoa học">
+                            <img src="images/xuanam.jpg" alt="Xuân ấm tình thương">
                         </div>
                         <div class="card-body">
-                            <h3 class="card-title">Hội thảo khoa học INCOTEH 2026</h3>
-                            <p class="card-text">Đội ngũ tình nguyện viên Hoa Sen hỗ trợ và phục vụ thành công Hội thảo Quốc tế Công nghệ và Sức khỏe số.</p>
-                            <a href="javascript:void(0)" class="card-link js-open-register">Xem chi tiết ➔</a>
+                            <h3 class="card-title">Xuân ấm tình thương</h3>
+                            <p class="card-text">Trao tặng những phần quà Tết ý nghĩa, áo ấm và nhu yếu phẩm đến các hộ gia đình và trẻ em có hoàn cảnh khó khăn.</p>
+                            <a href="javascript:void(0)" class="card-link js-open-register">Đồng hành ngay ➔</a>
                         </div>
                     </div>
                 </div>
@@ -225,74 +248,107 @@
     </section>
 
     <!-- ====================================================================
-         THÀNH VIÊN CLB (BAN CHỦ NHIỆM - TRƯỢT SANG PHẢI NHƯ BANNER)
+         SƠ ĐỒ TỔ CHỨC PHÂN CẤP CLB (HIERARCHICAL ORG CHART)
          ==================================================================== -->
     <section class="members" id="members">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">🌺 Ban Chủ Nhiệm & Nòng Cốt</div>
-                <h2 class="section-title">Thành viên tiêu biểu</h2>
-                <p class="section-subtitle">Gặp gỡ 8 đồng chí lãnh đạo nhiệt huyết dẫn dắt các phong trào của CLB.</p>
+                <div class="section-tag">🌺 Bộ Máy Tổ Chức & Nòng Cốt</div>
+                <h2 class="section-title">Sơ đồ phân cấp CLB</h2>
+                <p class="section-subtitle">Cơ cấu tổ chức điều hành minh bạch, chuyên nghiệp của CLB TÌNH NGUYỆN HOA SEN - TDU.</p>
             </div>
 
-            <div class="slider-wrapper-outer">
-                <div class="members-slider" id="membersSlider">
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/pres.jpg" alt="Đ/c Bùi Cẩm Trang"></div>
-                        <h3 class="member-name">Đ/c Bùi Cẩm Trang</h3>
-                        <div class="member-role">Phó Bí thư Đoàn trường, Chủ nhiệm CLB</div>
-                        <p class="member-quote">"Lãnh đạo bằng tình yêu thương và trách nhiệm vì cộng đồng."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/vpres.jpg" alt="Đ/c Mạc Thị Cẩm Ly"></div>
-                        <h3 class="member-name">Đ/c Mạc Thị Cẩm Ly</h3>
-                        <div class="member-role">Phó Chủ nhiệm CLB, Trưởng Ban Tổ Chức - Kế Hoạch</div>
-                        <p class="member-quote">"Kế hoạch chu đáo là nền tảng cho mọi hành trình tình nguyện thành công."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/pres.jpg" alt="Đ/c Bùi Thuận An"></div>
-                        <h3 class="member-name">Đ/c Bùi Thuận An</h3>
-                        <div class="member-role">Phó Chủ nhiệm CLB</div>
-                        <p class="member-quote">"Đồng lòng cống hiến, lan tỏa sức trẻ tình nguyện."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/charity.jpg" alt="Đ/c Trần Kim Khánh"></div>
-                        <h3 class="member-name">Đ/c Trần Kim Khánh</h3>
-                        <div class="member-role">Phó Chủ nhiệm CLB</div>
-                        <p class="member-quote">"Sẵn sàng nhận nhiệm vụ, sẵn sàng cống hiến hết mình."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/workshop.jpg" alt="Đ/c Lê Thanh Minh"></div>
-                        <h3 class="member-name">Đ/c Lê Thanh Minh</h3>
-                        <div class="member-role">Trưởng Ban Phong Trào - Truyền Thông</div>
-                        <p class="member-quote">"Lan tỏa câu chuyện tử tế đến với hàng triệu trái tim."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/student.jpg" alt="Đ/c Nguyễn Đức Anh"></div>
-                        <h3 class="member-name">Đ/c Nguyễn Đức Anh</h3>
-                        <div class="member-role">Trưởng Ban Thể Thao</div>
-                        <p class="member-quote">"Rèn luyện thể lực, thắt chặt tinh thần đồng đội nhiệt huyết."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/env.jpg" alt="Đ/c Trần Thị Nguyên"></div>
-                        <h3 class="member-name">Đ/c Trần Thị Nguyên</h3>
-                        <div class="member-role">Trưởng Ban Thủ Quỹ - Bán Hàng</div>
-                        <p class="member-quote">"Gây quỹ yêu thương từ những sản phẩm nhỏ bé đầy ý nghĩa."</p>
-                    </div>
-
-                    <div class="member-card-slide">
-                        <div class="member-avatar"><img src="images/vpres.jpg" alt="Đ/c Chu Thị Phúc"></div>
-                        <h3 class="member-name">Đ/c Chu Thị Phúc</h3>
-                        <div class="member-role">Phụ trách Tài Chính - Ban Thủ Quỹ - Bán Hàng</div>
-                        <p class="member-quote">"Minh bạch, cẩn trọng trong từng nguồn quỹ từ thiện."</p>
+            <!-- ORG CHART TREE WRAPPER -->
+            <div class="org-tree-container">
+                <!-- TẦNG 1: CHỦ NHIỆM CLB (LEVEL 1) -->
+                <div class="org-level level-1">
+                    <div class="org-card card-president">
+                        <div class="org-badge">👑 CHỦ NHIỆM CLB</div>
+                        <div class="org-avatar">
+                            <img src="images/pres.jpg" alt="Đ/c Bùi Cẩm Trang">
+                        </div>
+                        <h3 class="org-name">Đ/c Bùi Cẩm Trang</h3>
+                        <div class="org-role">Phó Bí thư Đoàn trường, Chủ nhiệm CLB</div>
+                        <p class="org-quote">"Lãnh đạo bằng tình yêu thương và trách nhiệm vì cộng đồng."</p>
                     </div>
                 </div>
+
+                <!-- ĐƯỜNG NỐI DỌC CÂN ĐỐI -->
+                <div class="org-connector-vertical"></div>
+
+                <!-- TẦNG 2: PHÓ CHỦ NHIỆM CLB (LEVEL 2) -->
+                <div class="org-level level-2">
+                    <div class="org-row">
+                        <div class="org-card card-vpres">
+                            <div class="org-badge">⭐ PHÓ CHỦ NHIỆM CLB</div>
+                            <div class="org-avatar">
+                                <img src="images/vpres.jpg" alt="Đ/c Mạc Thị Cẩm Ly">
+                            </div>
+                            <h3 class="org-name">Đ/c Mạc Thị Cẩm Ly</h3>
+                            <div class="org-role">Phó Chủ nhiệm CLB<span class="org-sub-role">Trưởng Ban Tổ Chức - Kế Hoạch</span></div>
+                            <p class="org-quote">"Kế hoạch chu đáo là nền tảng cho mọi hành trình tình nguyện."</p>
+                        </div>
+
+                        <div class="org-card card-vpres">
+                            <div class="org-badge">⭐ PHÓ CHỦ NHIỆM CLB</div>
+                            <div class="org-avatar">
+                                <img src="images/pres.jpg" alt="Đ/c Nguyễn Văn Thuận">
+                            </div>
+                            <h3 class="org-name">Đ/c Nguyễn Văn Thuận</h3>
+                            <div class="org-role">Phó Chủ nhiệm CLB<span class="org-sub-role">Phụ trách Ban Thủ Quỹ - Bán Hàng</span></div>
+                            <p class="org-quote">"Đồng lòng cống hiến, lan tỏa sức trẻ tình nguyện."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ĐƯỜNG NỐI DỌC CÂN ĐỐI -->
+                <div class="org-connector-vertical"></div>
+
+                <!-- TẦNG 3: CÁC BAN NGÀNH & TRƯỞNG BAN (LEVEL 3 - ĐỒNG BỘ ĐẸP NHƯ TẦNG 1 & 2) -->
+                <div class="org-level level-3">
+                    <div class="org-row">
+                        <!-- BAN NHIỆM VỤ -->
+                        <div class="org-card card-dept">
+                            <div class="org-badge">📋 BAN NHIỆM VỤ</div>
+                            <div class="org-avatar">
+                                <img src="images/charity.jpg" alt="Đ/c Trần Kim Khánh">
+                            </div>
+                            <h3 class="org-name">Đ/c Trần Kim Khánh</h3>
+                            <div class="org-role">Trưởng Ban Nhiệm Vụ</div>
+                        </div>
+
+                        <!-- BAN PHONG TRÀO - TRUYỀN THÔNG -->
+                        <div class="org-card card-dept">
+                            <div class="org-badge">📢 TRUYỀN THÔNG</div>
+                            <div class="org-avatar">
+                                <img src="images/workshop.jpg" alt="Đ/c Lê Thanh Minh">
+                            </div>
+                            <h3 class="org-name">Đ/c Lê Thanh Minh</h3>
+                            <div class="org-role">Trưởng Ban Truyền Thông</div>
+                        </div>
+
+                        <!-- BAN THỂ THAO -->
+                        <div class="org-card card-dept">
+                            <div class="org-badge">⚽ BAN THỂ THAO</div>
+                            <div class="org-avatar">
+                                <img src="images/student.jpg" alt="Đ/c Nguyễn Đức Anh">
+                            </div>
+                            <h3 class="org-name">Đ/c Nguyễn Đức Anh</h3>
+                            <div class="org-role">Trưởng Ban Thể Thao</div>
+                        </div>
+
+                        <!-- THỦ QUỸ CLB -->
+                        <div class="org-card card-dept">
+                            <div class="org-badge">💎 THỦ QUỸ CLB</div>
+                            <div class="org-avatar">
+                                <img src="images/vpres.jpg" alt="Đ/c Chu Thị Phúc">
+                            </div>
+                            <h3 class="org-name">Đ/c Chu Thị Phúc</h3>
+                            <div class="org-role">Thủ Quỹ CLB</div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -304,7 +360,7 @@
         <div class="container cta-box">
             <h2 class="cta-title">💖 Cùng Hoa Sen lan tỏa yêu thương đến mọi miền đất nước</h2>
             <p class="cta-desc">Trở thành một phần trong đội ngũ 50+ tình nguyện viên nhiệt huyết của chúng tôi!</p>
-            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
                 <button class="btn btn-primary btn-cta-lg js-open-register">
                     <span>🌸</span> Tham Gia Ngay
                 </button>
@@ -366,7 +422,17 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-logo">
-                        <img src="images/logo.png" alt="Logo CLB Tình Nguyện Hoa Sen" class="footer-logo-img">
+                        <div class="logo-wrapper">
+                            <img src="images/logo.png" alt="Logo CLB Tình Nguyện Hoa Sen" class="footer-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                            <span class="logo-fallback-svg" style="display: none;">
+                                <svg viewBox="0 0 100 100" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="48" fill="#075936" stroke="#f59e0b" stroke-width="3"/>
+                                    <path d="M50 20 C60 38, 75 45, 80 60 C75 75, 60 80, 50 82 C40 80, 25 75, 20 60 C25 45, 40 38, 50 20 Z" fill="#e05297"/>
+                                    <path d="M50 28 C57 42, 68 48, 72 60 C68 70, 57 74, 50 76 C43 74, 32 70, 28 60 C32 48, 43 42, 50 28 Z" fill="#ffffff"/>
+                                    <circle cx="50" cy="62" r="6" fill="#f59e0b"/>
+                                </svg>
+                            </span>
+                        </div>
                         <span class="js-clb-name">CLB TÌNH NGUYỆN HOA SEN - TDU</span>
                     </div>
                     <p style="font-size: 0.88rem; line-height: 1.5;">
@@ -375,6 +441,20 @@
                     <div class="footer-address-box">
                         <span>📍</span>
                         <span class="js-contact-address">Số 3 Vũ Công Đán, phường Tứ Minh, TP. Hải Phòng</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading" style="color: #f78bb0; margin-bottom: 10px; font-size: 0.88rem;">🌸 Mọi thắc mắc vui lòng liên hệ qua</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="background: rgba(224, 82, 151, 0.08); border-left: 2.5px solid #e05297; padding: 6px 10px; border-radius: 6px;">
+                            <a href="tel:0364282000" style="color: #fce7f1; font-weight: 700; font-size: 0.84rem; text-decoration: none; display: inline-block;">☎ Hotline: 0364282000</a>
+                            <div style="color: rgba(255,255,255,0.88); font-size: 0.76rem; margin-top: 2px; line-height: 1.3;">Đ/c Bùi Cẩm Trang - Phó Bí Thư Đoàn Trường, Chủ Nhiệm CLB.</div>
+                        </div>
+                        <div style="background: rgba(224, 82, 151, 0.08); border-left: 2.5px solid #e05297; padding: 6px 10px; border-radius: 6px;">
+                            <a href="tel:0396691838" style="color: #fce7f1; font-weight: 700; font-size: 0.84rem; text-decoration: none; display: inline-block;">☎ Hotline: 0396691838</a>
+                            <div style="color: rgba(255,255,255,0.88); font-size: 0.76rem; margin-top: 2px; line-height: 1.3;">Đ/c Mạc Thị Cẩm Ly - Phó CN CLB.</div>
+                        </div>
                     </div>
                 </div>
 
@@ -395,17 +475,22 @@
         </div>
     </footer>
 
-    <!-- NÚT MẠNG XÃ HỘI TRÒN ĐỘNG CHỨA LOGO FACEBOOK VÀ ZALO CHUẨN XÁC THEO HÌNH ẢNH MẪU -->
+    <!-- NÚT MẠNG XÃ HỘI TRÒN ĐỘNG CHỨA LOGO FACEBOOK VÀ ZALO INLINE HD SVG -->
     <div class="floating-social-box">
-        <!-- LOGO FACEBOOK CHUẨN -->
+        <!-- LOGO FACEBOOK CHUẨN (INLINE HD VECTOR SVG) -->
         <a href="https://www.facebook.com/share/1JYARBM1M1/?mibextid=wwXIfr" target="_blank" class="floating-btn fb js-social-fb" title="Facebook CLB Hoa Sen">
-            <img src="images/facebook-logo.svg" alt="Facebook Logo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#ffffff"/>
+            </svg>
             <span class="btn-tooltip">Facebook CLB Hoa Sen</span>
         </a>
 
-        <!-- LOGO ZALO CHUẨN XÁC THEO HÌNH MẪU CHỈ ĐỊNH -->
+        <!-- LOGO ZALO CHUẨN XÁC (INLINE HD VECTOR SVG) -->
         <a href="https://zalo.me/g/jnkxkg639" target="_blank" class="floating-btn zalo js-protected-zalo" title="Nhóm Zalo Ứng Tuyển">
-            <img src="images/zalo-logo.svg" alt="Zalo Logo">
+            <svg width="34" height="34" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M438.5 168.6C423.7 72.8 335.7 0 230 0 103 0 0 103 0 230c0 46.9 14.1 90.6 38.3 127L7 483l131-34.3c35.4 20.3 76.4 31.8 120.1 31.8 127 0 230-103 230-230 0-28.7-5.3-56.2-19.6-81.9z" fill="#0068FF"/>
+                <text x="250" y="275" font-size="160" font-weight="900" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif">Zalo</text>
+            </svg>
             <span class="btn-tooltip">Nhóm Zalo Ứng Tuyển CLB</span>
         </a>
     </div>
@@ -437,7 +522,7 @@
                 <button type="submit" class="btn btn-primary" style="width: 100%;">🔑 Đăng Nhập Ngay</button>
             </form>
 
-            <!-- FORM 2: ĐĂNG KÝ TÀI KHOẢN MỚI (CẦN TÊN & MẬT KHẨU) -->
+            <!-- FORM 2: ĐĂNG KÝ TÀI KHOẢN MỚI -->
             <form id="unifiedCreateAccountForm" style="display: none;">
                 <h3 style="font-size: 1.5rem; text-align: center; margin-bottom: 6px;">📝 Đăng Ký Tài Khoản Mới</h3>
                 <p style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-bottom: 20px;">Tạo tài khoản cá nhân với Họ tên và Mật khẩu</p>
@@ -463,7 +548,7 @@
         </div>
     </div>
 
-    <!-- MODAL REGISTRATION (ĐÃ BỎ Ô BAN MONG MUỐN, THÊM BANNER ZALO NỔI BẬT) -->
+    <!-- MODAL REGISTRATION -->
     <div class="modal-overlay" id="registerModal">
         <div class="modal-box">
             <button class="modal-close">&times;</button>
@@ -485,15 +570,9 @@
                     <label class="form-label">Họ và tên *</label>
                     <input type="text" id="regName" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" required>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                    <div class="form-group">
-                        <label class="form-label">Mã sinh viên</label>
-                        <input type="text" id="regStudentId" class="form-input" placeholder="SV2026">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Số điện thoại *</label>
-                        <input type="tel" id="regPhone" class="form-input" placeholder="0912 345 678" required>
-                    </div>
+                <div class="form-group">
+                    <label class="form-label">Số điện thoại *</label>
+                    <input type="tel" id="regPhone" class="form-input" placeholder="0912 345 678" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Email *</label>

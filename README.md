@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🌸 Landing Page CLB Tình Nguyện Hoa Sen
 
 Dự án Landing Page chính thức giới thiệu **CLB Tình Nguyện Hoa Sen** được xây dựng với **Visual Studio Code**, **Node.js Express** và cơ sở dữ liệu **SQL Server**.
@@ -60,6 +59,3 @@ Bạn có thể điều chỉnh cấu hình kết nối SQL Server trong file `.
 - `DB_NAME`: `CLB_HoaSenDB`
 - `DB_USER`: `sa`
 - `DB_PASSWORD`: Mật khẩu tài khoản `sa` của bạn
-=======
-# clb-tinhnguyen-hoa-sen
->>>>>>> 4fcd7aabfd650f01a881778af4269b9603a1903e

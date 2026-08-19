@@ -431,7 +431,6 @@ function initRegisterForm() {
         const email = document.getElementById('regEmail').value.trim();
         const deptEl = document.getElementById('regDepartment');
         const dept = deptEl ? deptEl.value : 'Tình nguyện viên chung';
-        const studentId = document.getElementById('regStudentId').value.trim();
         const uni = document.getElementById('regUniversity').value.trim();
         const mot = document.getElementById('regMotivation').value.trim();
 
@@ -457,7 +456,6 @@ function initRegisterForm() {
         const newReg = {
             id: Date.now(),
             hoTen: name,
-            maSinhVien: studentId,
             soDienThoai: phone,
             email: email,
             banDangKy: dept,
@@ -490,6 +488,9 @@ async function loadDynamicContent() {
                 data.ABOUT_IMAGES = OFFICIAL_SLIDES;
             }
 
+            if (!data.HERO_TITLE || data.HERO_TITLE.includes('Lan tỏa yêu thương')) {
+                data.HERO_TITLE = 'CLB TÌNH NGUYỆN HOA SEN – Mọi thứ sẽ qua đi, chỉ còn tình người ở lại';
+            }
             data.SOCIAL_FB = OFFICIAL_FB;
             fullData.content = data;
             localStorage.setItem('CLB_HOA_SEN_APP_DATA', JSON.stringify(fullData));
@@ -555,7 +556,35 @@ async function loadActivities() {
     const saved = localStorage.getItem('CLB_HOA_SEN_APP_DATA');
     if (saved) {
         try {
-            const list = JSON.parse(saved).activities;
+            let fullData = JSON.parse(saved);
+            let list = fullData.activities || [];
+            
+            let needsSave = false;
+            if (list.some(a => a.tenHoatDong && a.tenHoatDong.includes('Phát cháo từ thiện'))) {
+                list.forEach(a => {
+                    if (a.tenHoatDong.includes('Phát cháo từ thiện')) {
+                        a.tenHoatDong = 'Dòng chảy bếp hồng';
+                    }
+                });
+                needsSave = true;
+            }
+            if (list.some(a => a.tenHoatDong && a.tenHoatDong.includes('Hội thảo khoa học'))) {
+                list = list.filter(a => !a.tenHoatDong.includes('Hội thảo khoa học'));
+                needsSave = true;
+            }
+            if (!list.some(a => a.tenHoatDong === 'Xuân ấm tình thương')) {
+                list.push({ id: 5, tenHoatDong: 'Xuân ấm tình thương', moTaNgan: 'Trao tặng những phần quà Tết ý nghĩa, áo ấm và nhu yếu phẩm đến các hộ gia đình và trẻ em có hoàn cảnh khó khăn.', hinhAnh: 'images/xuanam.jpg', status: 'Còn hoạt động' });
+                needsSave = true;
+            }
+            if (!list.some(a => a.tenHoatDong && a.tenHoatDong.includes('cà rốt'))) {
+                list.unshift({ id: 6, tenHoatDong: '🥕 Chung tay hỗ trợ tiêu thụ cà rốt Hải Phòng', moTaNgan: 'Chung tay cùng bà con nông dân kết nối, thu mua và hỗ trợ tiêu thụ nông sản cà rốt Hải Phòng.', hinhAnh: 'images/carrots_support.jpg', status: 'Còn hoạt động' });
+                needsSave = true;
+            }
+            if (needsSave) {
+                fullData.activities = list;
+                localStorage.setItem('CLB_HOA_SEN_APP_DATA', JSON.stringify(fullData));
+            }
+
             if (list) {
                 grid.innerHTML = list.filter(a => a.status !== 'Ẩn').map(act => `
                     <div class="activity-card">
@@ -575,26 +604,84 @@ async function loadActivities() {
 }
 
 async function loadMembers() {
-    const slider = document.getElementById('membersSlider');
-    if (!slider) return;
     const saved = localStorage.getItem('CLB_HOA_SEN_APP_DATA');
-    if (saved) {
-        try {
-            const list = JSON.parse(saved).members;
-            if (list) {
-                slider.innerHTML = list.map(m => `
-                    <div class="member-card-slide">
-                        <div class="member-avatar">
-                            <img src="${m.hinhAnh}" alt="${m.hoTen}">
-                        </div>
-                        <h3 class="member-name">${m.hoTen}</h3>
-                        <div class="member-role">${m.chucVu}</div>
-                        <p class="member-quote">"${m.cauNoi}"</p>
-                    </div>
-                `).join('');
+    if (!saved) return;
+    try {
+        let fullData = JSON.parse(saved);
+        let list = fullData.members || [];
+        
+        let needsSave = false;
+        if (list.some(m => m.hoTen && m.hoTen.includes('Trần Thị Nguyên'))) {
+            list = list.filter(m => !m.hoTen.includes('Trần Thị Nguyên'));
+            needsSave = true;
+        }
+        list.forEach(m => {
+            if (m.id === 3 || m.hoTen === 'Đ/c Bùi Thuận An') {
+                if (m.hoTen !== 'Đ/c Nguyễn Văn Thuận') {
+                    m.hoTen = 'Đ/c Nguyễn Văn Thuận';
+                    needsSave = true;
+                }
             }
-        } catch (e) {}
-    }
+            if (m.id === 4 || m.hoTen.includes('Trần Kim Khánh')) {
+                if (m.chucVu !== 'Trưởng Ban Nhiệm Vụ') {
+                    m.chucVu = 'Trưởng Ban Nhiệm Vụ';
+                    needsSave = true;
+                }
+            }
+            if (m.id === 8 || m.hoTen.includes('Chu Thị Phúc')) {
+                if (m.chucVu !== 'Thủ Quỹ - Ban Thủ Quỹ - Bán Hàng') {
+                    m.chucVu = 'Thủ Quỹ - Ban Thủ Quỹ - Bán Hàng';
+                    needsSave = true;
+                }
+            }
+        });
+
+        if (needsSave) {
+            fullData.members = list;
+            localStorage.setItem('CLB_HOA_SEN_APP_DATA', JSON.stringify(fullData));
+        }
+
+        // DYNAMICALLY UPDATE THE ORG CHART TREE (SƠ ĐỒ PHÂN CẤP CLB) AVATARS & DETAILS
+        const orgCards = document.querySelectorAll('.org-tree-container .org-card');
+        orgCards.forEach(card => {
+            const nameEl = card.querySelector('.org-name');
+            if (!nameEl) return;
+            const nameText = nameEl.textContent.trim();
+
+            const matchedMember = list.find(m => {
+                if (!m || !m.hoTen) return false;
+                const cleanM = m.hoTen.replace('Đ/c ', '').trim().toLowerCase();
+                const cleanCard = nameText.replace('Đ/c ', '').trim().toLowerCase();
+                return cleanM === cleanCard || cleanCard.includes(cleanM) || cleanM.includes(cleanCard);
+            });
+
+            if (matchedMember) {
+                const imgEl = card.querySelector('.org-avatar img');
+                if (imgEl && matchedMember.hinhAnh) {
+                    imgEl.src = matchedMember.hinhAnh;
+                }
+                const quoteEl = card.querySelector('.org-quote');
+                if (quoteEl && matchedMember.cauNoi) {
+                    quoteEl.textContent = `"${matchedMember.cauNoi}"`;
+                }
+            }
+        });
+
+        // UPDATE SLIDER IF PRESENT
+        const slider = document.getElementById('membersSlider');
+        if (slider && list) {
+            slider.innerHTML = list.map(m => `
+                <div class="member-card-slide">
+                    <div class="member-avatar">
+                        <img src="${m.hinhAnh}" alt="${m.hoTen}">
+                    </div>
+                    <h3 class="member-name">${m.hoTen}</h3>
+                    <div class="member-role">${m.chucVu}</div>
+                    <p class="member-quote">"${m.cauNoi}"</p>
+                </div>
+            `).join('');
+        }
+    } catch (e) {}
 }
 
 function initModals() {

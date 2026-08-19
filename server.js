@@ -176,8 +176,16 @@ app.post('/api/contact', (req, res) => {
     res.json({ success: true, message: 'Gửi lời nhắn thành công!', data });
 });
 
-app.get('/api/admin/registrations', (req, res) => res.json({ success: true, data: registrationsBuffer }));
-app.get('/api/admin/contacts', (req, res) => res.json({ success: true, data: contactsBuffer }));
+// API Admin: Save All Data (Direct Cross-Device Persistence)
+app.post('/api/admin/save-all', (req, res) => {
+    const fullData = req.body;
+    if (fullData.members) membersList = fullData.members;
+    if (fullData.activities) activitiesList = fullData.activities;
+    if (fullData.content) Object.assign(siteContent, fullData.content);
+    
+    saveDataStore();
+    res.json({ success: true, message: 'Đã đồng bộ và lưu dữ liệu toàn hệ thống thành công!' });
+});
 
 app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
